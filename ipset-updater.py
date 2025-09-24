@@ -61,10 +61,9 @@ def main():
 
     pm_host = os.getenv("PROXMOX_HOST")
     pm_user = os.getenv("PROXMOX_USER")
-    pm_token_name = os.getenv("PROXMOX_TOKEN_NAME")
-    pm_token_value = os.getenv("PROXMOX_TOKEN_VALUE")
+    pm_pass = os.getenv("PROXMOX_PASS")
 
-    if not all([pm_host, pm_user, pm_token_name, pm_token_value]):
+    if not all([pm_host, pm_user, pm_pass ]):
         log("Missing required environment variables in .env file", error=True, quiet=args.quiet)
         sys.exit(EXIT_ENV_ERROR)
 
@@ -89,9 +88,8 @@ def main():
     try:
         proxmox = ProxmoxAPI(
             pm_host,
-            user=f"{pm_user}@pve",
-            token_name=pm_token_name,
-            token_value=pm_token_value,
+            user=pm_user,
+            password=pm_pass,
             verify_ssl=False,
         )
     except Exception as e:
